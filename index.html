@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<script>
+  // Собираем 5 UTM из адресной строки
+  const p = new URLSearchParams(location.search);
+  const wanted = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+  const qs = wanted.map(k => k + '=' + encodeURIComponent(p.get(k) || '')).join('&');
+  // URL-safe base64 (без '=' в конце)
+  const b64 = btoa(qs).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  // Перекидываем в бота
+  location.replace('https://t.me/rabotniktestbot?start=' + b64);
+</script>
+Перенаправляем в Telegram…
